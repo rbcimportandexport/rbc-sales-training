@@ -21,7 +21,8 @@ export default function ProductsShowcase({ onOpenPart }) {
     ...productsCatalog.bed.map(i => ({ ...i, catKey: 'bed' })),
     ...productsCatalog.trolley.map(i => ({ ...i, catKey: 'trolley' })),
     ...productsCatalog.shampoo.map(i => ({ ...i, catKey: 'shampoo' })),
-    ...productsCatalog.manipedi.map(i => ({ ...i, catKey: 'manipedi' }))
+    ...productsCatalog.manipedi.map(i => ({ ...i, catKey: 'manipedi' })),
+    ...(productsCatalog.stool || []).map(i => ({ ...i, catKey: 'stool' }))
   ];
 
   const matchesBrand = (item) => {
@@ -40,6 +41,7 @@ export default function ProductsShowcase({ onOpenPart }) {
     trolley: { label: 'ट्रॉली', count: productsCatalog.trolley.filter(matchesBrand).length, icon: Truck, color: 'text-amber-600 bg-amber-50 dark:bg-amber-900/40 dark:text-amber-300' },
     shampoo: { label: 'शैम्पू स्टेशन', count: productsCatalog.shampoo.filter(matchesBrand).length, icon: Bath, color: 'text-cyan-600 bg-cyan-50 dark:bg-cyan-900/40 dark:text-cyan-300' },
     manipedi: { label: 'मैनी-पेडी', count: productsCatalog.manipedi.filter(matchesBrand).length, icon: Sparkles, color: 'text-rose-600 bg-rose-50 dark:bg-rose-900/40 dark:text-rose-300' },
+    stool: { label: 'सैलून स्टूल', count: (productsCatalog.stool || []).filter(matchesBrand).length, icon: Armchair, color: 'text-teal-600 bg-teal-50 dark:bg-teal-900/40 dark:text-teal-300' },
   };
 
   const sourceList = selectedCat === 'all'
