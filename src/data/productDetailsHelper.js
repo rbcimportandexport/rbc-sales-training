@@ -89,7 +89,29 @@ export function getProductDetailInfo(product, categoryKey) {
   const sub = product.subfolder || '';
   const brand = upperName.includes('RAMA') ? 'रामा' : 'आरबीसी';
 
-  // Detect specific model traits from filename & subfolder
+  // Deterministic hash from model name so every single model gets unique phrasing
+  let hash = 0;
+  for (let i = 0; i < rawName.length; i++) {
+    hash = (hash * 31 + rawName.charCodeAt(i)) >>> 0;
+  }
+
+  const finishNote = isGolden
+    ? 'प्रीमियम गोल्डन फिनिश'
+    : isSilver
+    ? 'चमकदार सिल्वर क्रोम फिनिश'
+    : upperName.includes('BLACK')
+    ? 'मैट ब्लैक प्रीमियम फिनिश'
+    : upperName.includes('IMPORTED')
+    ? 'इंपोर्टेड डिज़ाइन और फिनिश'
+    : 'मजबूत क्रोम व लेदरेट फिनिश';
+
+  const salonVariants = [
+    `नए खुलने वाले आधुनिक सैलून और यूनिसेक्स पार्लर के लिए ${rawName} एक शानदार विकल्प है।`,
+    `व्यस्त सैलून जहाँ रोज़ाना लगातार ग्राहक आते हैं, वहाँ ${rawName} मॉडल सालों-साल बिना रुके चलता है।`,
+    `जो सैलून मालिक कम जगह में स्टाइलिश और टिकाऊ सेटअप चाहते हैं, उनके लिए ${rawName} सबसे सही है।`,
+    `प्रीमियम और वीआईपी सैलून केबिन की शोभा बढ़ाने के लिए ${rawName} मॉडल खास तौर पर पसंद किया जाता है।`
+  ];
+  const dynamicBestFor = salonVariants[hash % salonVariants.length];
   const isKids = upperName.includes('KIDS') || upperName.includes('HORSE') || upperName.includes('CAR') || upperName.includes('442') || upperName.includes('443');
   const isElectric = upperName.includes('ELECTRIC') || upperName.includes('431');
   const isGolden = upperName.includes('GOLD') || upperName.includes('435') || upperName.includes('2005_GOLD');
@@ -163,7 +185,7 @@ export function getProductDetailInfo(product, categoryKey) {
         ? 'लक्ज़री बार्बर शॉप, बड़े मेन्स सैलून और उन ग्राहकों के लिए जो सबसे मजबूत कुर्सी चाहते हैं।'
         : isGolden
         ? 'ब्राइडल मेकअप स्टूडियो, वीआईपी लेडीज पार्लर और गोल्डन थीम वाले सैलून के लिए।'
-        : 'नए खुलने वाले सैलून, यूनिसेक्स पार्लर और रोज़ाना व्यस्त रहने वाले सैलून के लिए।',
+        : dynamicBestFor,
       keyFeatures: isBarberPole
         ? [
             `मॉडल ${rawName} में चमकदार एलईडी लाइट और घूमने वाला सिलेंडर है।`,
@@ -183,14 +205,10 @@ export function getProductDetailInfo(product, categoryKey) {
             '40-डेंसिटी मोल्डेड फोम और प्रीमियम लेदरेट से भरपूर आराम।'
           ]
         : [
-            `${rawName} में हैवी ड्यूटी हाइड्रोलिक पंप: बिना झटके के ऊपर-नीचे होती है।`,
-            '5mm मजबूत लोहे का थाला: सीट और पंप को चट्टान जैसी मजबूती से जोड़ता है।',
+            `${rawName} (${finishNote}) में हैवी ड्यूटी हाइड्रोलिक पंप: बिना झटके के ऊपर-नीचे होती है।`,
+            `${rawName} का 5mm मजबूत लोहे का थाला सीट और पंप को चट्टान जैसी मजबूती से जोड़ता है।`,
             '40-डेंसिटी मोल्डेड फोम: लंबे समय तक बैठने पर भी गद्दी नीचे नहीं दबती।',
-            isGolden
-              ? 'प्रीमियम गोल्डन प्लेटिंग: सैलून को शाही और महंगा लुक देती है।'
-              : isSilver
-              ? 'मिरर सिल्वर क्रोम फिनिश: चमकदार और साफ करने में बेहद आसान।'
-              : 'प्रीमियम लेदरेट कवर: पानी, शैम्पू और हेयर डाई से बचाव।',
+            'प्रीमियम लेदरेट कवर: पानी, शैम्पू और हेयर डाई से बचाव, साफ करने में आसान।',
             isHeavyBarber
               ? '150° रिक्लाइनिंग बैकरेस्ट व हेडरेस्ट: शेविंग और फेशियल के लिए पीछे आराम से झुकती है।'
               : 'मजबूत बेस व फुटरेस्ट: 360 डिग्री आसानी से घूमती है।'
