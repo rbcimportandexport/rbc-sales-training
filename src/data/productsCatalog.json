@@ -241,31 +241,6 @@
       "subfolder": "CHAIR"
     },
     {
-      "name": "RBC - 280 BLACK",
-      "photo": "/images/products/RBC_-_280_BLACK.jpg",
-      "subfolder": "CHAIR"
-    },
-    {
-      "name": "RBC - 280 GOLDEN",
-      "photo": "/images/products/RBC_-_280_GOLDEN.jpg",
-      "subfolder": "CHAIR"
-    },
-    {
-      "name": "RBC - 280 SILVER",
-      "photo": "/images/products/RBC_-_280_SILVER.jpg",
-      "subfolder": "CHAIR"
-    },
-    {
-      "name": "RBC - 285",
-      "photo": "/images/products/RBC_-_285.jpg",
-      "subfolder": "CHAIR"
-    },
-    {
-      "name": "RBC - 286",
-      "photo": "/images/products/RBC_-_286.jpg",
-      "subfolder": "CHAIR"
-    },
-    {
       "name": "RBC - 291",
       "photo": "/images/products/RBC_-_291.jpg",
       "subfolder": "CHAIR"
@@ -419,41 +394,6 @@
       "name": "RBC - 443 KIDS CAR CHAIR",
       "photo": "/images/products/RBC_-_443_KIDS_CAR_CHAIR.jpg",
       "subfolder": "CHAIR"
-    },
-    {
-      "name": "RBC - 251 CROSS DESIGN",
-      "photo": "/images/products/RBC_-_251_CROSS_DESIGN.jpg",
-      "subfolder": "RBC HAIR STYLING CHAIR(140426)"
-    },
-    {
-      "name": "RBC - 251 IMPORTED",
-      "photo": "/images/products/RBC_-_251_IMPORTED.jpg",
-      "subfolder": "RBC HAIR STYLING CHAIR(140426)"
-    },
-    {
-      "name": "RBC - 251 PLAIN DESIGN",
-      "photo": "/images/products/RBC_-_251_PLAIN_DESIGN.jpg",
-      "subfolder": "RBC HAIR STYLING CHAIR(140426)"
-    },
-    {
-      "name": "RBC - 251",
-      "photo": "/images/products/RBC_-_251.jpg",
-      "subfolder": "RBC HAIR STYLING CHAIR(140426)"
-    },
-    {
-      "name": "RBC - 253 IMPORETD",
-      "photo": "/images/products/RBC_-_253_IMPORETD.jpg",
-      "subfolder": "RBC HEAVY DUTY BARBER CHAIR(140426)"
-    },
-    {
-      "name": "RBC - 431 ELECTRIC",
-      "photo": "/images/products/RBC_-_431_ELECTRIC_1.jpg",
-      "subfolder": "RBC HEAVY DUTY BARBER CHAIR(140426)"
-    },
-    {
-      "name": "RBC - BARBER SIGN POLE",
-      "photo": "/images/products/RBC_-_BARBER_SIGN_POLE.jpg",
-      "subfolder": "STOOL"
     }
   ],
   "bed": [
@@ -893,6 +833,31 @@
       "name": "RBC TROLLEY",
       "photo": "/images/products/RBC_TROLLEY.jpg",
       "subfolder": "TROLLEY"
+    },
+    {
+      "name": "RBC - 280 BLACK",
+      "photo": "/images/products/RBC_-_280_BLACK.jpg",
+      "subfolder": "CHAIR"
+    },
+    {
+      "name": "RBC - 280 GOLDEN",
+      "photo": "/images/products/RBC_-_280_GOLDEN.jpg",
+      "subfolder": "CHAIR"
+    },
+    {
+      "name": "RBC - 280 SILVER",
+      "photo": "/images/products/RBC_-_280_SILVER.jpg",
+      "subfolder": "CHAIR"
+    },
+    {
+      "name": "RBC - 285",
+      "photo": "/images/products/RBC_-_285.jpg",
+      "subfolder": "CHAIR"
+    },
+    {
+      "name": "RBC - 286",
+      "photo": "/images/products/RBC_-_286.jpg",
+      "subfolder": "CHAIR"
     }
   ],
   "shampoo": [
@@ -1313,6 +1278,41 @@
     {
       "name": "RBC STYLISH SALON STOOL",
       "photo": "/images/products/RBC_STYLISH_SALON_STOOL.jpg",
+      "subfolder": "STOOL"
+    },
+    {
+      "name": "RBC - 251 CROSS DESIGN",
+      "photo": "/images/products/RBC_-_251_CROSS_DESIGN.jpg",
+      "subfolder": "RBC HAIR STYLING CHAIR(140426)"
+    },
+    {
+      "name": "RBC - 251 IMPORTED",
+      "photo": "/images/products/RBC_-_251_IMPORTED.jpg",
+      "subfolder": "RBC HAIR STYLING CHAIR(140426)"
+    },
+    {
+      "name": "RBC - 251 PLAIN DESIGN",
+      "photo": "/images/products/RBC_-_251_PLAIN_DESIGN.jpg",
+      "subfolder": "RBC HAIR STYLING CHAIR(140426)"
+    },
+    {
+      "name": "RBC - 251",
+      "photo": "/images/products/RBC_-_251.jpg",
+      "subfolder": "RBC HAIR STYLING CHAIR(140426)"
+    },
+    {
+      "name": "RBC - 253 IMPORETD",
+      "photo": "/images/products/RBC_-_253_IMPORETD.jpg",
+      "subfolder": "RBC HEAVY DUTY BARBER CHAIR(140426)"
+    },
+    {
+      "name": "RBC - 431 ELECTRIC",
+      "photo": "/images/products/RBC_-_431_ELECTRIC_1.jpg",
+      "subfolder": "RBC HEAVY DUTY BARBER CHAIR(140426)"
+    },
+    {
+      "name": "RBC - BARBER SIGN POLE",
+      "photo": "/images/products/RBC_-_BARBER_SIGN_POLE.jpg",
       "subfolder": "STOOL"
     }
   ]
