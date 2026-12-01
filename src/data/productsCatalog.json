@@ -451,101 +451,6 @@
       "subfolder": "RBC HEAVY DUTY BARBER CHAIR(140426)"
     },
     {
-      "name": "RBC - 305",
-      "photo": "/images/products/RBC_-_305.jpg",
-      "subfolder": "SHAMPOO CHAIR"
-    },
-    {
-      "name": "RBC - 306",
-      "photo": "/images/products/RBC_-_306.jpg",
-      "subfolder": "SHAMPOO CHAIR"
-    },
-    {
-      "name": "RBC - 310",
-      "photo": "/images/products/RBC_-_310.jpg",
-      "subfolder": "SHAMPOO CHAIR"
-    },
-    {
-      "name": "RBC - 320",
-      "photo": "/images/products/RBC_-_320.jpg",
-      "subfolder": "SHAMPOO CHAIR"
-    },
-    {
-      "name": "RBC - 324",
-      "photo": "/images/products/RBC_-_324.jpg",
-      "subfolder": "SHAMPOO CHAIR"
-    },
-    {
-      "name": "RBC - 325",
-      "photo": "/images/products/RBC_-_325.jpg",
-      "subfolder": "SHAMPOO CHAIR"
-    },
-    {
-      "name": "RBC - 326",
-      "photo": "/images/products/RBC_-_326.jpg",
-      "subfolder": "SHAMPOO CHAIR"
-    },
-    {
-      "name": "RBC - 331",
-      "photo": "/images/products/RBC_-_331.jpg",
-      "subfolder": "SHAMPOO CHAIR"
-    },
-    {
-      "name": "RBC - 334",
-      "photo": "/images/products/RBC_-_334.jpg",
-      "subfolder": "SHAMPOO CHAIR"
-    },
-    {
-      "name": "RBC - 344",
-      "photo": "/images/products/RBC_-_344.jpg",
-      "subfolder": "SHAMPOO CHAIR"
-    },
-    {
-      "name": "RBC - 347",
-      "photo": "/images/products/RBC_-_347.jpg",
-      "subfolder": "SHAMPOO CHAIR"
-    },
-    {
-      "name": "RBC - 348",
-      "photo": "/images/products/RBC_-_348.jpg",
-      "subfolder": "SHAMPOO CHAIR"
-    },
-    {
-      "name": "RBC - 350",
-      "photo": "/images/products/RBC_-_350.jpg",
-      "subfolder": "SHAMPOO CHAIR"
-    },
-    {
-      "name": "SHAMPOO STATION",
-      "photo": "/images/products/SHAMPOO_STATION.jpg",
-      "subfolder": "SHAMPOO CHAIR"
-    },
-    {
-      "name": "RBC - 917",
-      "photo": "/images/products/RBC_-_917.jpg",
-      "subfolder": "RBC ELECTRIC SHAMPOO STATION Catalogue(140426)"
-    },
-    {
-      "name": "RBC - 933",
-      "photo": "/images/products/RBC_-_933.jpg",
-      "subfolder": "RBC ELECTRIC SHAMPOO STATION Catalogue(140426)"
-    },
-    {
-      "name": "RBC - 934",
-      "photo": "/images/products/RBC_-_934.jpg",
-      "subfolder": "RBC ELECTRIC SHAMPOO STATION Catalogue(140426)"
-    },
-    {
-      "name": "RBC - 935",
-      "photo": "/images/products/RBC_-_935.jpg",
-      "subfolder": "RBC ELECTRIC SHAMPOO STATION Catalogue(140426)"
-    },
-    {
-      "name": "RBC - 937",
-      "photo": "/images/products/RBC_-_937.jpg",
-      "subfolder": "RBC ELECTRIC SHAMPOO STATION Catalogue(140426)"
-    },
-    {
       "name": "RBC - BARBER SIGN POLE",
       "photo": "/images/products/RBC_-_BARBER_SIGN_POLE.jpg",
       "subfolder": "STOOL"
@@ -1065,6 +970,101 @@
       "name": "RAMA - 3025",
       "photo": "/images/products/RAMA_-_3025.jpg",
       "subfolder": "SHAMPOO STATION"
+    },
+    {
+      "name": "RBC - 305",
+      "photo": "/images/products/RBC_-_305.jpg",
+      "subfolder": "SHAMPOO CHAIR"
+    },
+    {
+      "name": "RBC - 306",
+      "photo": "/images/products/RBC_-_306.jpg",
+      "subfolder": "SHAMPOO CHAIR"
+    },
+    {
+      "name": "RBC - 310",
+      "photo": "/images/products/RBC_-_310.jpg",
+      "subfolder": "SHAMPOO CHAIR"
+    },
+    {
+      "name": "RBC - 320",
+      "photo": "/images/products/RBC_-_320.jpg",
+      "subfolder": "SHAMPOO CHAIR"
+    },
+    {
+      "name": "RBC - 324",
+      "photo": "/images/products/RBC_-_324.jpg",
+      "subfolder": "SHAMPOO CHAIR"
+    },
+    {
+      "name": "RBC - 325",
+      "photo": "/images/products/RBC_-_325.jpg",
+      "subfolder": "SHAMPOO CHAIR"
+    },
+    {
+      "name": "RBC - 326",
+      "photo": "/images/products/RBC_-_326.jpg",
+      "subfolder": "SHAMPOO CHAIR"
+    },
+    {
+      "name": "RBC - 331",
+      "photo": "/images/products/RBC_-_331.jpg",
+      "subfolder": "SHAMPOO CHAIR"
+    },
+    {
+      "name": "RBC - 334",
+      "photo": "/images/products/RBC_-_334.jpg",
+      "subfolder": "SHAMPOO CHAIR"
+    },
+    {
+      "name": "RBC - 344",
+      "photo": "/images/products/RBC_-_344.jpg",
+      "subfolder": "SHAMPOO CHAIR"
+    },
+    {
+      "name": "RBC - 347",
+      "photo": "/images/products/RBC_-_347.jpg",
+      "subfolder": "SHAMPOO CHAIR"
+    },
+    {
+      "name": "RBC - 348",
+      "photo": "/images/products/RBC_-_348.jpg",
+      "subfolder": "SHAMPOO CHAIR"
+    },
+    {
+      "name": "RBC - 350",
+      "photo": "/images/products/RBC_-_350.jpg",
+      "subfolder": "SHAMPOO CHAIR"
+    },
+    {
+      "name": "SHAMPOO STATION",
+      "photo": "/images/products/SHAMPOO_STATION.jpg",
+      "subfolder": "SHAMPOO CHAIR"
+    },
+    {
+      "name": "RBC - 917",
+      "photo": "/images/products/RBC_-_917.jpg",
+      "subfolder": "RBC ELECTRIC SHAMPOO STATION Catalogue(140426)"
+    },
+    {
+      "name": "RBC - 933",
+      "photo": "/images/products/RBC_-_933.jpg",
+      "subfolder": "RBC ELECTRIC SHAMPOO STATION Catalogue(140426)"
+    },
+    {
+      "name": "RBC - 934",
+      "photo": "/images/products/RBC_-_934.jpg",
+      "subfolder": "RBC ELECTRIC SHAMPOO STATION Catalogue(140426)"
+    },
+    {
+      "name": "RBC - 935",
+      "photo": "/images/products/RBC_-_935.jpg",
+      "subfolder": "RBC ELECTRIC SHAMPOO STATION Catalogue(140426)"
+    },
+    {
+      "name": "RBC - 937",
+      "photo": "/images/products/RBC_-_937.jpg",
+      "subfolder": "RBC ELECTRIC SHAMPOO STATION Catalogue(140426)"
     }
   ],
   "manipedi": [
