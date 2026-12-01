@@ -9,13 +9,14 @@ import {
 } from 'lucide-react';
 
 export default function ProductsShowcase({ onOpenPart }) {
+  const [selectedBrand, setSelectedBrand] = useState('all'); // 'all' | 'rbc' | 'rama'
   const [selectedCat, setSelectedCat] = useState('all');
   const [search, setSearch] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [isZoomed, setIsZoomed] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  const allItemsCombined = [
+  const rawCombined = [
     ...productsCatalog.chair.map(i => ({ ...i, catKey: 'chair' })),
     ...productsCatalog.bed.map(i => ({ ...i, catKey: 'bed' })),
     ...productsCatalog.trolley.map(i => ({ ...i, catKey: 'trolley' })),
@@ -23,18 +24,27 @@ export default function ProductsShowcase({ onOpenPart }) {
     ...productsCatalog.manipedi.map(i => ({ ...i, catKey: 'manipedi' }))
   ];
 
+  const matchesBrand = (item) => {
+    const isRama = item.name.toUpperCase().includes('RAMA');
+    if (selectedBrand === 'rama') return isRama;
+    if (selectedBrand === 'rbc') return !isRama;
+    return true;
+  };
+
+  const brandFilteredAll = rawCombined.filter(matchesBrand);
+
   const catMeta = {
-    all: { label: 'सभी उत्पाद', count: allItemsCombined.length, icon: Sparkles, color: 'text-indigo-600 bg-indigo-50 dark:bg-indigo-900/40 dark:text-indigo-300' },
-    chair: { label: 'कुर्सियाँ', count: productsCatalog.chair.length, icon: Armchair, color: 'text-blue-600 bg-blue-50 dark:bg-blue-900/40 dark:text-blue-300' },
-    bed: { label: 'मसाज बेड', count: productsCatalog.bed.length, icon: Bed, color: 'text-purple-600 bg-purple-50 dark:bg-purple-900/40 dark:text-purple-300' },
-    trolley: { label: 'ट्रॉली', count: productsCatalog.trolley.length, icon: Truck, color: 'text-amber-600 bg-amber-50 dark:bg-amber-900/40 dark:text-amber-300' },
-    shampoo: { label: 'शैम्पू स्टेशन', count: productsCatalog.shampoo.length, icon: Bath, color: 'text-cyan-600 bg-cyan-50 dark:bg-cyan-900/40 dark:text-cyan-300' },
-    manipedi: { label: 'मैनी-पेडी', count: productsCatalog.manipedi.length, icon: Sparkles, color: 'text-rose-600 bg-rose-50 dark:bg-rose-900/40 dark:text-rose-300' },
+    all: { label: 'सभी उत्पाद', count: brandFilteredAll.length, icon: Sparkles, color: 'text-indigo-600 bg-indigo-50 dark:bg-indigo-900/40 dark:text-indigo-300' },
+    chair: { label: 'कुर्सियाँ', count: productsCatalog.chair.filter(matchesBrand).length, icon: Armchair, color: 'text-blue-600 bg-blue-50 dark:bg-blue-900/40 dark:text-blue-300' },
+    bed: { label: 'मसाज बेड', count: productsCatalog.bed.filter(matchesBrand).length, icon: Bed, color: 'text-purple-600 bg-purple-50 dark:bg-purple-900/40 dark:text-purple-300' },
+    trolley: { label: 'ट्रॉली', count: productsCatalog.trolley.filter(matchesBrand).length, icon: Truck, color: 'text-amber-600 bg-amber-50 dark:bg-amber-900/40 dark:text-amber-300' },
+    shampoo: { label: 'शैम्पू स्टेशन', count: productsCatalog.shampoo.filter(matchesBrand).length, icon: Bath, color: 'text-cyan-600 bg-cyan-50 dark:bg-cyan-900/40 dark:text-cyan-300' },
+    manipedi: { label: 'मैनी-पेडी', count: productsCatalog.manipedi.filter(matchesBrand).length, icon: Sparkles, color: 'text-rose-600 bg-rose-50 dark:bg-rose-900/40 dark:text-rose-300' },
   };
 
   const sourceList = selectedCat === 'all'
-    ? allItemsCombined
-    : (productsCatalog[selectedCat] || []).map(i => ({ ...i, catKey: selectedCat }));
+    ? brandFilteredAll
+    : (productsCatalog[selectedCat] || []).filter(matchesBrand).map(i => ({ ...i, catKey: selectedCat }));
 
   const currentItems = sourceList.filter(item => {
     if (!search.trim()) return true;
@@ -319,6 +329,33 @@ export default function ProductsShowcase({ onOpenPart }) {
               className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-primary-500"
             />
           </div>
+        </div>
+
+        {/* Brand Filter Pills (RBC vs RAMA) */}
+        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-700">
+          <span className="text-xs font-extrabold text-slate-600 dark:text-slate-300 mr-1">
+            ब्रांड चुनें:
+          </span>
+          {[
+            { id: 'all', label: `सभी ब्रांड (${rawCombined.length})` },
+            { id: 'rbc', label: `आरबीसी (${rawCombined.filter(i => !i.name.toUpperCase().includes('RAMA')).length})` },
+            { id: 'rama', label: `रामा (${rawCombined.filter(i => i.name.toUpperCase().includes('RAMA')).length})` }
+          ].map((b) => (
+            <button
+              key={b.id}
+              onClick={() => {
+                setSelectedBrand(b.id);
+                setSelectedIndex(null);
+              }}
+              className={`btn-touch px-4 py-1.5 rounded-xl text-xs font-extrabold transition ${
+                selectedBrand === b.id
+                  ? 'bg-primary-600 text-white shadow'
+                  : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
+              }`}
+            >
+              {b.label}
+            </button>
+          ))}
         </div>
 
         {/* Category Filter Pills */}
