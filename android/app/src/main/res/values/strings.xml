@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">RBC सेल्स ट्रेनिंग</string>
+    <string name="title_activity_main">RBC सेल्स ट्रेनिंग</string>
+    <string name="package_name">com.rbc.salestraining</string>
+    <string name="custom_url_scheme">com.rbc.salestraining</string>
+</resources>

@@ -1,0 +1,17 @@
+{
+  "name": "आरबीसी सैलून फर्नीचर - सेल्स ट्रेनिंग",
+  "short_name": "आरबीसी सेल्स",
+  "description": "21-दिवसीय हिंदी सेल्स शिक्षा और प्रशिक्षण प्रणाली",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e40af",
+  "lang": "hi",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
