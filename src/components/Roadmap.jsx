@@ -58,7 +58,7 @@ export default function Roadmap({ currentUser, onSelectDay }) {
                   )}
                 </div>
 
-                <div className="min-w-0">
+                <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                       दिन {dayItem.day}

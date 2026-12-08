@@ -78,12 +78,12 @@ export default function Navigation({
             <button
               key={tab.id}
               onClick={() => handleNavClick(tab.id)}
-              className={`flex flex-col items-center justify-center py-1 px-2 rounded-lg transition btn-touch ${
+              className={`flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 rounded-lg transition btn-touch ${
                 isActive ? 'text-primary-600 dark:text-blue-400 font-bold' : 'text-slate-500 dark:text-slate-400'
               }`}
             >
               <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5]' : ''}`} />
-              <span className="text-[11px] mt-0.5 whitespace-nowrap">{tab.label}</span>
+            <span className="w-full min-w-0 truncate text-[10px] sm:text-[11px] mt-0.5">{tab.label}</span>
             </button>
           );
         })}
@@ -91,14 +91,14 @@ export default function Navigation({
         {/* 5th Button: More Menu Drawer */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className={`flex flex-col items-center justify-center py-1 px-2 rounded-lg transition btn-touch ${
+          className={`flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 rounded-lg transition btn-touch ${
             mobileMenuOpen || mobileSecondary.some(t => t.id === activeTab)
               ? 'text-primary-600 dark:text-blue-400 font-bold'
               : 'text-slate-500 dark:text-slate-400'
           }`}
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          <span className="text-[11px] mt-0.5 whitespace-nowrap">सभी मेनू</span>
+          <span className="w-full min-w-0 truncate text-[10px] sm:text-[11px] mt-0.5">सभी मेनू</span>
         </button>
       </nav>
 
