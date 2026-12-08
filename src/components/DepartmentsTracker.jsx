@@ -156,22 +156,22 @@ export default function DepartmentsTracker({ currentUser, onSignoffDept }) {
           <div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-500/20 text-blue-300 font-extrabold rounded-full text-xs border border-blue-400/30">
               <Building2 className="w-3.5 h-3.5 text-blue-400" />
-              कंपनी की कार्यप्रणाली
+              कंपनी कैसे काम करती है
             </span>
             <h1 className="text-2xl sm:text-3xl font-black mt-2">
-              कंपनी के 9 विभाग - व्यावहारिक प्रशिक्षण
+              कंपनी के 9 डिपार्टमेंट - काम सीखें
             </h1>
             <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
-              जानिए फैक्ट्री में कुर्सी कैसे बनती है, कहाँ जांच होती है और कैसे सुरक्षित ग्राहक तक पहुँचती है।
+              फैक्ट्री में कुर्सी कैसे बनती है, कहाँ चेक होती है और कस्टमर तक कैसे पहुँचती है — सब कुछ यहाँ देखें।
             </p>
           </div>
 
           <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 text-center min-w-[140px]">
-            <span className="text-[11px] font-bold text-blue-200 block">प्रगति</span>
+            <span className="text-[11px] font-bold text-blue-200 block">कितना हुआ</span>
             <span className="text-2xl font-black text-amber-300">
               {Object.values(signoffs).filter(Boolean).length} / {config.departments.length}
             </span>
-            <span className="text-[11px] text-slate-300 block mt-0.5">विभाग पूरे हुए</span>
+            <span className="text-[11px] text-slate-300 block mt-0.5">डिपार्टमेंट पूरे</span>
           </div>
         </div>
 
@@ -179,20 +179,20 @@ export default function DepartmentsTracker({ currentUser, onSignoffDept }) {
         <div className="bg-black/30 rounded-2xl p-4 sm:p-5 border border-white/10 space-y-3">
           <h3 className="font-black text-xs sm:text-sm text-amber-300 flex items-center gap-2">
             <GitCommit className="w-4 h-4 text-amber-400" />
-            ऑर्डर का पूरा सफर (एक विभाग से दूसरे विभाग तक):
+            ऑर्डर का पूरा सफर (एक डिपार्टमेंट से दूसरे तक):
           </h3>
 
           <div className="grid grid-cols-3 sm:grid-cols-9 gap-2 text-center">
             {[
               { num: 1, name: 'मार्केटिंग', sub: 'नई लीड' },
-              { num: 2, name: 'सेल्स', sub: 'कॉल व डील' },
+              { num: 2, name: 'सेल्स', sub: 'कॉल और डील' },
               { num: 3, name: 'अकाउंट्स', sub: 'एडवांस बिल' },
-              { num: 4, name: 'डिज़ाइन', sub: 'सांचा व रंग' },
-              { num: 5, name: 'प्रोडक्शन', sub: 'निर्माण' },
-              { num: 6, name: 'क्वालिटी', sub: '10 जांचें' },
+              { num: 4, name: 'डिज़ाइन', sub: 'डिज़ाइन व कलर' },
+              { num: 5, name: 'प्रोडक्शन', sub: 'माल बनना' },
+              { num: 6, name: 'क्वालिटी', sub: '10 चेक' },
               { num: 7, name: 'स्टोर', sub: 'स्टॉक' },
               { num: 8, name: 'डिस्पैच', sub: 'पैकिंग' },
-              { num: 9, name: 'सर्विस', sub: 'मदद' },
+              { num: 9, name: 'सर्विस', sub: 'कस्टमर मदद' },
             ].map((step, idx) => (
               <div
                 key={idx}
