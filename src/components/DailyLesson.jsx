@@ -163,10 +163,22 @@ export default function DailyLesson({ dayNumber, currentUser, onCompleteDay, onB
       {/* 5. रोल-प्ले / अभ्यास (Interactive Role-Play) */}
       {lesson.roleplay && (
         <div className="bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Users className="w-5 h-5 text-primary-600" />
-            रोल-प्ले अभ्यास (ग्राहक से बातचीत)
-          </h3>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Users className="w-5 h-5 text-primary-600" />
+              रोल-प्ले अभ्यास (ग्राहक से बातचीत)
+            </h3>
+            <button
+              onClick={() =>
+                speakHindi(
+                  `ग्राहक: ${lesson.roleplay.customer}। आदर्श सेल्सपर्सन उत्तर: ${lesson.roleplay.salesperson}`
+                )
+              }
+              className="btn-touch px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-900/40 text-primary-700 dark:text-blue-300 text-xs font-bold flex items-center gap-1"
+            >
+              <Volume2 className="w-4 h-4" /> सुनें
+            </button>
+          </div>
 
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-1">
             <span className="text-xs font-black text-primary-700 dark:text-blue-300">ग्राहक ने कहा:</span>

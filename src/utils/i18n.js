@@ -28,24 +28,72 @@ export const safeAssetUrl = (path) => {
   return encodeURI(path);
 };
 
-// Text-to-speech helper in Hindi
+// Pick the best available Hindi voice
+function getHindiVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  return (
+    voices.find((v) => v.lang === 'hi-IN' && v.name.toLowerCase().includes('google')) ||
+    voices.find((v) => v.lang.startsWith('hi')) ||
+    null
+  );
+}
+
+let activeSpeechToken = 0;
+
+// Sentence-chunked Hindi text-to-speech (prevents 15s browser cutoff on long lessons)
 export const speakHindi = (text, onEnd) => {
-  if (!('speechSynthesis' in window)) {
+  if (!('speechSynthesis' in window) || !text) {
+    if (onEnd) onEnd();
     return false;
   }
+
   window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'hi-IN';
-  utterance.rate = 0.92;
-  if (onEnd) {
-    utterance.onend = onEnd;
-    utterance.onerror = onEnd;
+  const token = ++activeSpeechToken;
+
+  const chunks = text
+    .split(/[।.\n]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (chunks.length === 0) {
+    if (onEnd) onEnd();
+    return false;
   }
-  window.speechSynthesis.speak(utterance);
+
+  const hindiVoice = getHindiVoice();
+  let idx = 0;
+
+  const speakNext = () => {
+    if (token !== activeSpeechToken) return;
+    if (idx >= chunks.length) {
+      if (onEnd) onEnd();
+      return;
+    }
+
+    const utterance = new SpeechSynthesisUtterance(chunks[idx]);
+    utterance.lang = 'hi-IN';
+    if (hindiVoice) utterance.voice = hindiVoice;
+    utterance.rate = 0.92;
+    utterance.pitch = 1.0;
+
+    utterance.onend = () => {
+      idx += 1;
+      speakNext();
+    };
+    utterance.onerror = () => {
+      if (token === activeSpeechToken && onEnd) onEnd();
+    };
+
+    window.speechSynthesis.speak(utterance);
+  };
+
+  speakNext();
   return true;
 };
 
 export const stopSpeech = () => {
+  activeSpeechToken += 1;
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
