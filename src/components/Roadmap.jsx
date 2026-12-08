@@ -12,11 +12,11 @@ export default function Roadmap({ currentUser, onSelectDay }) {
 
   const renderWeek = (title, daysList, weekNum) => (
     <div className="space-y-3">
-      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-2">
-        <h2 className="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">
+      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-2">
+        <h2 className="flex-1 min-w-0 break-words text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">
           {title}
         </h2>
-        <span className="text-xs font-bold px-2.5 py-1 bg-slate-100 dark:bg-slate-700 rounded-full text-slate-600 dark:text-slate-300">
+        <span className="shrink-0 text-xs font-bold px-2.5 py-1 bg-slate-100 dark:bg-slate-700 rounded-full text-slate-600 dark:text-slate-300">
           सप्ताह {weekNum}
         </span>
       </div>
