@@ -81,9 +81,18 @@ const USERS_KEY = 'rbc_sales_users';
 const CURRENT_USER_KEY = 'rbc_sales_current_user';
 const CONFIG_KEY = 'rbc_sales_company_config';
 
+const readJson = (key, fallback) => {
+  try {
+    const data = localStorage.getItem(key);
+    return data ? JSON.parse(data) : fallback;
+  } catch {
+    localStorage.removeItem(key);
+    return fallback;
+  }
+};
+
 export const getStoredUsers = () => {
-  const data = localStorage.getItem(USERS_KEY);
-  return data ? JSON.parse(data) : INITIAL_USERS;
+  return readJson(USERS_KEY, INITIAL_USERS);
 };
 
 export const saveStoredUsers = (users) => {
@@ -91,8 +100,7 @@ export const saveStoredUsers = (users) => {
 };
 
 export const getCurrentUser = () => {
-  const data = localStorage.getItem(CURRENT_USER_KEY);
-  return data ? JSON.parse(data) : null;
+  return readJson(CURRENT_USER_KEY, null);
 };
 
 export const setCurrentUser = (user) => {
@@ -104,8 +112,7 @@ export const setCurrentUser = (user) => {
 };
 
 export const getCompanyConfig = () => {
-  const data = localStorage.getItem(CONFIG_KEY);
-  return data ? JSON.parse(data) : INITIAL_COMPANY_CONFIG;
+  return readJson(CONFIG_KEY, INITIAL_COMPANY_CONFIG);
 };
 
 export const saveCompanyConfig = (config) => {
