@@ -65,12 +65,14 @@ export const SALES_SCRIPTS_DATA = [
   }
 ];
 
-// All 6 Problem Solutions from Problem Solution zip rewritten in simple Hindi with local video paths
+const GITHUB_VIDEO_BASE = 'https://media.githubusercontent.com/media/rbcimportandexport/rbc-sales-training/main/public/media/problem_solutions/Problem%20Solution/';
+
+// All 6 Problem Solutions with direct Git LFS media URLs
 export const PROBLEM_SOLUTIONS_DATA = [
   {
     id: "prob_1",
     title: "हाइड्रोलिक जैक ऊपर नहीं उठ रहा",
-    videoPath: "/media/problem_solutions/Problem Solution/937 jack problem/jack problem 937.mp4",
+    videoPath: `${GITHUB_VIDEO_BASE}937%20jack%20problem/jack%20problem%20937.mp4`,
     cause: "पंप में हवा भर जाना या पैडल का बोल्ट ढीला होना।",
     solution: "पैडल को तेजी से 10 से 15 बार पूरा ऊपर-नीचे दबाएं ताकि फंसी हुई हवा निकल जाए। इसके बाद भी न उठे तो जैक की साइड वाला छोटा स्क्रू हल्का सा खोलकर हवा निकालें और वापस टाइट करें।",
     customerAdvice: "ग्राहक को बताएं कि कुर्सी पर पैडल चलाते वक्त हमेशा पैडल को पूरा नीचे तक दबाना चाहिए।"
@@ -78,7 +80,7 @@ export const PROBLEM_SOLUTIONS_DATA = [
   {
     id: "prob_2",
     title: "रिक्लाइनर गैस स्प्रिंग सही काम नहीं कर रही",
-    videoPath: "/media/problem_solutions/Problem Solution/gas spring problem/Gas Spring Problem.mp4",
+    videoPath: `${GITHUB_VIDEO_BASE}gas%20spring%20problem/Gas%20Spring%20Problem.mp4`,
     cause: "गैस स्प्रिंग के वायर का नट ज्यादा टाइट या ढीला हो जाना।",
     solution: "कुर्सी के नीचे लगी गैस स्प्रिंग के वायर के पास चाबी से नट को हल्का सा एडजस्ट करें। इससे लॉक अपनी जगह सही बैठ जाएगा और बैकरेस्ट स्मूथ चलने लगेगा।",
     customerAdvice: "ग्राहक को बताएं कि लीवर को बहुत ज़ोर या झटके से न खींचें, आराम से दबाएं।"
@@ -86,7 +88,7 @@ export const PROBLEM_SOLUTIONS_DATA = [
   {
     id: "prob_3",
     title: "बैकरेस्ट हिलना या पीछे न टिकना",
-    videoPath: "/media/problem_solutions/Problem Solution/Backrest problem/Backrest Problem.mp4",
+    videoPath: `${GITHUB_VIDEO_BASE}Backrest%20problem/Backrest%20Problem.mp4`,
     cause: "बैकरेस्ट को जोड़ने वाली प्लेट या बोल्ट का ढीला हो जाना।",
     solution: "सीट के पीछे लगे बैकरेस्ट ब्रैकेट और बोल्ट की जांच करें और एलन-की या पाना से उन्हें बराबर कस दें।",
     customerAdvice: "हर 6 महीने में एक बार सभी मुख्य नट-बोल्ट की कसावट चेक कर लेनी चाहिए।"
@@ -94,7 +96,7 @@ export const PROBLEM_SOLUTIONS_DATA = [
   {
     id: "prob_4",
     title: "हेडरेस्ट बटन लॉक अटक जाना",
-    videoPath: "/media/problem_solutions/Problem Solution/button lock/button lock problem solve.mp4",
+    videoPath: `${GITHUB_VIDEO_BASE}button%20lock/button%20lock%20problem%20solve.mp4`,
     cause: "बटन लॉक के अंदर कटे हुए बाल फंस जाना या स्प्रिंग का जाम होना।",
     solution: "बटन के किनारे पर थोड़ा सा तेल या स्प्रे डालें और बटन को 4-5 बार दबाकर छोड़ें ताकि अंदर का स्प्रिंग साफ और फ्री हो जाए।",
     customerAdvice: "हेडरेस्ट को ऊपर-नीचे करने से पहले हमेशा बटन को पूरा दबाएं, बिना दबाए जोर से न खींचें।"
@@ -102,7 +104,7 @@ export const PROBLEM_SOLUTIONS_DATA = [
   {
     id: "prob_5",
     title: "कोरियन स्पा बेड रिंग की समस्या",
-    videoPath: "/media/problem_solutions/Problem Solution/korean ring/koRean ring.mp4",
+    videoPath: `${GITHUB_VIDEO_BASE}korean%20ring/koRean%20ring.mp4`,
     cause: "कोरियन हेड स्पा रिंग के नोजल या पाइप में कचरा फंसना या फिटिंग ढीली होना।",
     solution: "रिंग के छेदों को साफ पानी और हल्के ब्रश से साफ करें तथा नीचे के जोड़ की वॉशर व क्लैंप को सही से कसें।",
     customerAdvice: "हर स्पा सत्र के बाद साफ पानी चलाकर रिंग को 30 सेकंड के लिए साफ करें।"
@@ -110,7 +112,7 @@ export const PROBLEM_SOLUTIONS_DATA = [
   {
     id: "prob_6",
     title: "शैम्पू स्टेशन में पानी लीक होना",
-    videoPath: "/media/problem_solutions/Problem Solution/water problem/water problem.mp4",
+    videoPath: `${GITHUB_VIDEO_BASE}water%20problem/water%20problem.mp4`,
     cause: "मिक्सर नल की रबर वॉशर कट जाना या वेस्ट पाइप का क्लैंप ढीला होना।",
     solution: "पाइप के मुंह पर टेफ्लॉन टेप लगाकर क्लैंप को पेचकस से अच्छी तरह टाइट करें और रबर वॉशर चेक करें।",
     customerAdvice: "सैलून में वेस्ट पाइप को कभी मोड़कर न रखें, हमेशा सीधी ढलान में लगाएं।"
