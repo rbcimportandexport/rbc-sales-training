@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import productsCatalog from '../data/productsCatalog.json';
 import { getProductDetailInfo, getHindiSubfolder } from '../data/productDetailsHelper';
-import { safeAssetUrl, speakHindi, stopSpeech } from '../utils/i18n';
+import { safeAssetUrl, speakHindi, stopSpeech, toHindiModelName } from '../utils/i18n';
 import {
   Armchair, Bed, Truck, Bath, Sparkles, Search,
   ArrowLeft, Volume2, VolumeX, CheckCircle2, ShieldCheck,
@@ -82,7 +82,7 @@ export default function ProductsShowcase({ onOpenPart }) {
         stopSpeech();
         setIsSpeaking(false);
       } else {
-        const script = `${detail.catTitle}, मॉडल ${detail.modelName}। ${detail.whatIsIt}। ग्राहक को कैसे बेचें: ${detail.salesPitch}`;
+        const script = `${detail.catTitle}, मॉडल ${toHindiModelName(detail.modelName)}। ${detail.whatIsIt}। ग्राहक को कैसे बेचें: ${detail.salesPitch}`;
         const ok = speakHindi(script, () => setIsSpeaking(false));
         if (ok) setIsSpeaking(true);
       }
@@ -164,7 +164,7 @@ export default function ProductsShowcase({ onOpenPart }) {
                     {detail.catTitle}
                   </span>
                   <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-0.5">
-                    {detail.modelName}
+                    {toHindiModelName(detail.modelName)}
                   </h1>
                 </div>
 
@@ -431,8 +431,8 @@ export default function ProductsShowcase({ onOpenPart }) {
                   <span className="text-[10px] font-bold px-2 py-0.5 bg-blue-100 dark:bg-blue-900/50 text-primary-800 dark:text-blue-200 rounded-full inline-block mb-1 truncate max-w-full">
                     {getHindiSubfolder(prod.subfolder)}
                   </span>
-                  <p className="font-extrabold text-slate-800 dark:text-white text-xs sm:text-sm truncate" title={prod.name}>
-                    {prod.name}
+                  <p className="font-extrabold text-slate-800 dark:text-white text-xs sm:text-sm truncate" title={toHindiModelName(prod.name)}>
+                    {toHindiModelName(prod.name)}
                   </p>
                 </div>
 

@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { CHAIR_PARTS_DATA } from '../data/chairParts';
 import allGallery from '../data/allGalleryPhotos.json';
 import { SPARE_CATEGORY_HINDI_MAP } from '../data/productDetailsHelper';
-import { safeAssetUrl, speakHindi, stopSpeech } from '../utils/i18n';
+import { safeAssetUrl, speakHindi, stopSpeech, toHindiModelName } from '../utils/i18n';
 import {
   Layers, Volume2, VolumeX, CheckCircle2, ChevronLeft, ChevronRight,
   Gamepad2, Wrench, Images, Search, Eye, EyeOff, X, Lightbulb, RotateCcw
@@ -487,7 +487,7 @@ export default function PartsSection({ currentUser, onMarkPartLearned, initialPa
                       {catInfo.label}
                     </span>
                     <h3 className="text-xl font-black text-slate-900 dark:text-white mt-0.5">
-                      {selectedSparePhoto.name}
+                      {toHindiModelName(selectedSparePhoto.name)}
                     </h3>
                   </div>
                   <button
@@ -528,7 +528,7 @@ export default function PartsSection({ currentUser, onMarkPartLearned, initialPa
 
                 <div className="flex justify-between items-center pt-2">
                   <button
-                    onClick={() => handleReadAloud(`${selectedSparePhoto.name}। ${catInfo.whatIsIt}। ${catInfo.pitch}`)}
+                    onClick={() => handleReadAloud(`${toHindiModelName(selectedSparePhoto.name)}। ${catInfo.whatIsIt}। ${catInfo.pitch}`)}
                     className="btn-touch px-4 py-2 rounded-xl bg-primary-600 text-white text-xs font-bold flex items-center gap-1.5"
                   >
                     <Volume2 className="w-4 h-4" /> सुनें
