@@ -103,7 +103,7 @@ export default function Roadmap({ currentUser, onSelectDay }) {
     <div className="space-y-8 max-w-4xl mx-auto pb-16">
       <div className="bg-gradient-to-r from-blue-800 to-indigo-900 rounded-2xl p-6 text-white shadow-lg space-y-2">
         <h1 className="text-2xl sm:text-3xl font-black">
-          21-दिवसीय सीखने का सफर
+          28-दिवसीय सीखने का सफर
         </h1>
         <p className="text-blue-100 text-sm">
           प्रत्येक दिन का पाठ और क्विज़ पूरा करते ही अगला दिन अपने आप खुल जाएगा।
@@ -113,6 +113,7 @@ export default function Roadmap({ currentUser, onSelectDay }) {
       {renderWeek("सप्ताह 1: कंपनी और सेल्स की बुनियाद (दिन 1 से 7)", week1, 1)}
       {renderWeek("सप्ताह 2: उत्पाद, पार्ट्स और 9 विभाग (दिन 8 से 14)", week2, 2)}
       {renderWeek("सप्ताह 3: लीड्स, कॉल और कस्टमर डीलिंग (दिन 15 से 21)", week3, 3)}
+      {renderWeek("सप्ताह 4: प्रैक्टिस और फाइनल तैयारी (दिन 22 से 28)", DAYS_CURRICULUM.filter(d => d.week === 4), 4)}
     </div>
   );
 }

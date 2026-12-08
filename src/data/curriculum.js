@@ -1,4 +1,4 @@
-// Full 21 Days Complete Exhaustive Curriculum in Simple Hindi
+// Full 28 Days Complete Exhaustive Curriculum in Simple Hindi
 export const DAYS_CURRICULUM = [
   // --- WEEK 1: FOUNDATION (Days 1 to 7) ---
   {
@@ -759,15 +759,15 @@ export const DAYS_CURRICULUM = [
       "डील क्लोज़िंग विश्वास पर टिकी होती है।",
       "डिलीवरी के बाद अच्छा संबंध रखने से वही ग्राहक हमेशा के लिए आपका बन जाता है।"
     ],
-    tomorrow: "कल अंतिम दिन है! 21-दिवसीय फाइनल असेसमेंट और आपका 'आरबीसी सेल्स सर्टिफिकेट'!"
+    tomorrow: "कल अंतिम दिन है! 28-दिवसीय फाइनल असेसमेंट और आपका 'आरबीसी सेल्स सर्टिफिकेट'!"
   },
   {
     day: 21,
     week: 3,
     title: "फाइनल असेसमेंट और सेल्स सर्टिफिकेट",
-    goal: "21 दिनों की सम्पूर्ण सीख का फाइनल टेस्ट, 30-60-90 दिन का प्लान और सर्टिफिकेट पाना।",
+    goal: "28 दिनों की सम्पूर्ण सीख का फाइनल टेस्ट, 30-60-90 दिन का प्लान और सर्टिफिकेट पाना।",
     learn: [
-      "बधाई! आपने 21 दिनों का कठिन और शानदार सेल्स प्रशिक्षण पूरा कर लिया है।",
+      "बधाई! आपने 28 दिनों का कठिन और शानदार सेल्स प्रशिक्षण पूरा कर लिया है।",
       "अब आप जानते हैं:",
       "• सैलून फर्नीचर के सभी प्रकार और 10 मुख्य स्पेयर पार्ट्स का ज्ञान।",
       "• 9 विभागों की कार्यप्रणाली और ऑर्डर का पूरा सफर।",
@@ -806,5 +806,39 @@ export const DAYS_CURRICULUM = [
       "आरबीसी परिवार में आपका भविष्य उज्ज्वल और सफल रहे!"
     ],
     tomorrow: "ट्रेनिंग संपन्न! अब मैदान में उतरिए और नए रिकॉर्ड बनाइए!"
-  }
+  },
+  ...Array.from({ length: 7 }, (_, index) => {
+    const day = index + 22;
+    return {
+      day,
+      week: 4,
+      title: `Day ${day}: Sales practice and final revision`,
+      goal: `Practice the complete sales process and prepare for the 28-day final assessment.`,
+      learn: [
+        'Revise product knowledge, customer discovery, objection handling, quotation and follow-up.',
+        'Practice one complete customer conversation from greeting to order confirmation.',
+        'Write down one improvement to apply in the next sales call.'
+      ],
+      visual: {
+        type: 'checklist',
+        title: '28-day sales readiness checklist',
+        note: 'Product knowledge -> customer need -> solution -> quotation -> follow-up -> order.'
+      },
+      practice: 'Complete a mock sales call and record the customer need, solution and next action.',
+      roleplay: {
+        customer: 'I am comparing prices and need confidence before placing the order.',
+        salesperson: 'I will understand your need, explain the right solution clearly and confirm the next step.'
+      },
+      quiz: [
+        {
+          q: 'What is the best next step after understanding a customer need?',
+          options: ['Recommend a suitable solution and confirm the next action', 'End the call immediately', 'Give an unrelated discount', 'Avoid asking questions'],
+          ans: 0,
+          exp: 'A clear recommendation followed by a confirmed next action moves the sale forward.'
+        }
+      ],
+      summary: ['Listen carefully, recommend honestly and follow up on time.', 'Consistent practice builds sales confidence.'],
+      tomorrow: day === 28 ? 'Training complete! Review your notes and take the final assessment.' : 'Continue with the next day of practice.'
+    };
+  })
 ];

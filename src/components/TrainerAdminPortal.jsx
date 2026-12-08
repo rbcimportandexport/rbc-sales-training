@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { getStoredUsers, saveStoredUsers, getCompanyConfig, saveCompanyConfig } from '../utils/storage';
 import { Users, Shield, Save, Check, UserPlus, Bell, MessageSquare } from 'lucide-react';
+import { COURSE_DAYS } from '../constants';
 
 export default function TrainerAdminPortal({ currentUser }) {
   const [users, setUsers] = useState(getStoredUsers());
@@ -26,7 +27,7 @@ export default function TrainerAdminPortal({ currentUser }) {
 
   const handleUnlockNextDay = (userId) => {
     const updated = users.map(u => {
-      if (u.id === userId && u.currentDay < 21) {
+      if (u.id === userId && u.currentDay < COURSE_DAYS) {
         return { ...u, currentDay: u.currentDay + 1 };
       }
       return u;
@@ -175,7 +176,7 @@ export default function TrainerAdminPortal({ currentUser }) {
                     </span>
                   </td>
                   <td className="p-3 font-semibold text-slate-700 dark:text-slate-200">
-                    {l.completedDays?.length || 0} / 21
+                    {l.completedDays?.length || 0} / {COURSE_DAYS}
                   </td>
                   <td className="p-3 font-semibold text-slate-700 dark:text-slate-200">
                     {l.learnedParts?.length || 0} / 10

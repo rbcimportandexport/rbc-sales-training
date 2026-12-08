@@ -37,8 +37,8 @@ export const INITIAL_USERS = [
     name: 'अमित सिंह (सेल्स मैनेजर)',
     role: 'trainer',
     batch: 'समस्त बैच',
-    currentDay: 21,
-    streak: 21
+    currentDay: 28,
+    streak: 28
   },
   {
     id: 'user_admin',
@@ -47,8 +47,8 @@ export const INITIAL_USERS = [
     name: 'मालिक / एडमिन',
     role: 'admin',
     batch: 'प्रशासन',
-    currentDay: 21,
-    streak: 21
+    currentDay: 28,
+    streak: 28
   }
 ];
 

@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { Award, CheckCircle2, Download } from 'lucide-react';
+import { COURSE_DAYS } from '../constants';
 
 export default function ProgressReport({ currentUser }) {
   const certRef = useRef(null);
@@ -10,7 +11,7 @@ export default function ProgressReport({ currentUser }) {
   const completedCount = currentUser.completedDays?.length || 0;
   const scores = Object.values(currentUser.testScores || {});
   const avgScore = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
-  const isEligible = (completedCount >= 21 && avgScore >= 70) || currentUser.role !== 'learner';
+  const isEligible = (completedCount >= COURSE_DAYS && avgScore >= 70) || currentUser.role !== 'learner';
 
   const downloadPDF = async () => {
     if (!certRef.current) return;
@@ -39,7 +40,7 @@ export default function ProgressReport({ currentUser }) {
           मेरी प्रगति रिपोर्ट और सेल्स सर्टिफिकेट
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          आपकी 21-दिन की दैनिक सीख, क्विज़ स्कोर और आधिकारिक आरबीसी सेल्स प्रमाण-पत्र।
+          आपकी 28-दिन की दैनिक सीख, क्विज़ स्कोर और आधिकारिक आरबीसी सेल्स प्रमाण-पत्र।
         </p>
       </div>
 
@@ -48,12 +49,12 @@ export default function ProgressReport({ currentUser }) {
         <div className="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
           <span className="text-xs font-bold text-slate-500 dark:text-slate-400">कुल दिन पूरे हुए</span>
           <p className="text-2xl font-black text-primary-700 dark:text-blue-300 mt-1">
-            {completedCount} <span className="text-sm font-semibold text-slate-400">/ 21 दिन</span>
+            {completedCount} <span className="text-sm font-semibold text-slate-400">/ {COURSE_DAYS} दिन</span>
           </p>
           <div className="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2 mt-3">
             <div
               className="bg-primary-600 h-full rounded-full"
-              style={{ width: `${Math.min(100, (completedCount / 21) * 100)}%` }}
+              style={{ width: `${Math.min(100, (completedCount / COURSE_DAYS) * 100)}%` }}
             />
           </div>
         </div>
@@ -121,7 +122,7 @@ export default function ProgressReport({ currentUser }) {
             {currentUser.name}
           </p>
           <p className="text-sm text-slate-700 max-w-xl mx-auto leading-relaxed">
-            जिन्होंने 21-दिवसीय सेल्स शिक्षा, सैलून फर्नीचर उत्पाद, 10 कुर्सी पार्ट्स, 9 विभागों की कार्यप्रणाली और ग्राहक डीलिंग का प्रशिक्षण सफलतापूर्वक पूरा किया है।
+            जिन्होंने 28-दिवसीय सेल्स शिक्षा, सैलून फर्नीचर उत्पाद, 10 कुर्सी पार्ट्स, 9 विभागों की कार्यप्रणाली और ग्राहक डीलिंग का प्रशिक्षण सफलतापूर्वक पूरा किया है।
           </p>
 
           <div className="pt-6 flex justify-between items-end max-w-lg mx-auto text-xs font-bold text-slate-700">
@@ -155,7 +156,7 @@ export default function ProgressReport({ currentUser }) {
           </div>
         ) : (
           <div className="p-4 bg-slate-100 dark:bg-slate-800 rounded-xl max-w-md mx-auto text-xs font-semibold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-            🔒 सर्टिफिकेट पाने के लिए सभी 21 दिन पूरे करें और क्विज़ में कम से कम 70% अंक लाएँ।
+            🔒 सर्टिफिकेट पाने के लिए सभी 28 दिन पूरे करें और क्विज़ में कम से कम 70% अंक लाएँ।
           </div>
         )}
       </div>

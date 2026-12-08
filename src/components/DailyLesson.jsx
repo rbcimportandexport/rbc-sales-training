@@ -68,7 +68,7 @@ export default function DailyLesson({ dayNumber, currentUser, onCompleteDay, onB
             }}
             className="inline-flex items-center gap-1.5 text-primary-600 dark:text-blue-400 font-bold text-sm mb-2 hover:underline"
           >
-            <ArrowLeft className="w-4 h-4" /> 21-दिन का रोडमैप
+            <ArrowLeft className="w-4 h-4" /> 28-दिन का रोडमैप
           </button>
           <div className="flex items-center gap-2">
             <span className="px-3 py-1 bg-primary-100 dark:bg-blue-900/50 text-primary-700 dark:text-blue-200 font-extrabold rounded-full text-xs">

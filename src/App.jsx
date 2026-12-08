@@ -12,6 +12,7 @@ import DepartmentsTracker from './components/DepartmentsTracker';
 import ProgressReport from './components/ProgressReport';
 import TrainerAdminPortal from './components/TrainerAdminPortal';
 import { AlertTriangle, Layers, PhoneCall, Award, Armchair, Building2, Bell, Calendar } from 'lucide-react';
+import { COURSE_DAYS } from './constants';
 
 export default function App() {
   const [currentUser, setUser] = useState(() => getCurrentUser());
@@ -61,7 +62,7 @@ export default function App() {
 
         const newDiaries = { ...(u.diaries || {}), [day]: diaryData };
         const newScores = { ...(u.testScores || {}), [day]: score };
-        const nextDay = Math.min(21, Math.max(u.currentDay, day + 1));
+        const nextDay = Math.min(COURSE_DAYS, Math.max(u.currentDay, day + 1));
 
         return {
           ...u,
@@ -126,7 +127,7 @@ export default function App() {
   }
 
   const companyConfig = getCompanyConfig();
-  const nextTestDay = currentUser.currentDay <= 7 ? 7 : currentUser.currentDay <= 14 ? 14 : 21;
+  const nextTestDay = currentUser.currentDay <= 7 ? 7 : currentUser.currentDay <= 14 ? 14 : currentUser.currentDay <= 21 ? 21 : COURSE_DAYS;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col pb-24 sm:pb-10 transition-colors">
@@ -178,7 +179,7 @@ export default function App() {
                 <div className="text-right flex-shrink-0 bg-blue-50 dark:bg-blue-900/30 px-3.5 py-2 rounded-xl border border-blue-100 dark:border-blue-800">
                   <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block">{t('home.progressLabel')}</span>
                   <span className="text-2xl font-black text-primary-700 dark:text-blue-300">
-                    {Math.round(((currentUser.completedDays?.length || 0) / 21) * 100)}%
+                    {Math.round(((currentUser.completedDays?.length || 0) / COURSE_DAYS) * 100)}%
                   </span>
                 </div>
               </div>
@@ -186,7 +187,7 @@ export default function App() {
               <div className="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2.5 overflow-hidden">
                 <div
                   className="bg-primary-600 h-full rounded-full transition-all duration-500"
-                  style={{ width: `${Math.min(100, ((currentUser.completedDays?.length || 0) / 21) * 100)}%` }}
+                  style={{ width: `${Math.min(100, ((currentUser.completedDays?.length || 0) / COURSE_DAYS) * 100)}%` }}
                 />
               </div>
 
@@ -252,10 +253,10 @@ export default function App() {
                   <Calendar className="w-6 h-6" />
                 </div>
                 <h3 className="font-extrabold text-slate-800 dark:text-white text-sm sm:text-base">
-                  21-दिन का रोडमैप
+                  28-दिन का रोडमैप
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  सभी 21 दिनों के पाठ, क्विज़ व डायरी
+                  सभी 28 दिनों के पाठ, क्विज़ व डायरी
                 </p>
               </button>
 
