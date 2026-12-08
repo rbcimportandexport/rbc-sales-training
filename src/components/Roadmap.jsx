@@ -25,7 +25,7 @@ export default function Roadmap({ currentUser, onSelectDay }) {
         {daysList.map((dayItem) => {
           const isDone = completedDays.includes(dayItem.day);
           const isCurrent = dayItem.day === currentDay;
-          const isLocked = dayItem.day > currentDay && currentUser.role === 'learner';
+          const isLocked = dayItem.day > currentDay;
 
           let cardBg = 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-primary-400';
           if (isDone) cardBg = 'bg-emerald-50/70 dark:bg-emerald-900/20 border-emerald-300 dark:border-emerald-700 text-slate-800 dark:text-slate-100';

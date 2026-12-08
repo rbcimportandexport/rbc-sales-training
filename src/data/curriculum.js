@@ -812,33 +812,33 @@ export const DAYS_CURRICULUM = [
     return {
       day,
       week: 4,
-      title: `Day ${day}: Sales practice and final revision`,
-      goal: `Practice the complete sales process and prepare for the 28-day final assessment.`,
+      title: `दिन ${day}: सेल्स अभ्यास और अंतिम तैयारी`,
+      goal: 'पूरी सेल्स प्रक्रिया का अभ्यास करें और 28-दिन के फाइनल असेसमेंट की तैयारी करें।',
       learn: [
-        'Revise product knowledge, customer discovery, objection handling, quotation and follow-up.',
-        'Practice one complete customer conversation from greeting to order confirmation.',
-        'Write down one improvement to apply in the next sales call.'
+        'प्रोडक्ट की जानकारी, ग्राहक की जरूरत, आपत्ति समाधान, कोटेशन और फॉलो-अप दोहराएं।',
+        'अभिवादन से ऑर्डर कन्फर्मेशन तक एक पूरी ग्राहक बातचीत का अभ्यास करें।',
+        'अगली सेल्स कॉल में लागू करने के लिए एक सुधार लिखें।'
       ],
       visual: {
         type: 'checklist',
-        title: '28-day sales readiness checklist',
-        note: 'Product knowledge -> customer need -> solution -> quotation -> follow-up -> order.'
+        title: '28-दिन की सेल्स तैयारी चेकलिस्ट',
+        note: 'प्रोडक्ट जानकारी → ग्राहक की जरूरत → समाधान → कोटेशन → फॉलो-अप → ऑर्डर।'
       },
-      practice: 'Complete a mock sales call and record the customer need, solution and next action.',
+      practice: 'एक डेमो सेल्स कॉल करें और ग्राहक की जरूरत, समाधान व अगला कदम लिखें।',
       roleplay: {
-        customer: 'I am comparing prices and need confidence before placing the order.',
-        salesperson: 'I will understand your need, explain the right solution clearly and confirm the next step.'
+        customer: 'मैं कीमतों की तुलना कर रहा हूं और ऑर्डर से पहले भरोसा चाहता हूं।',
+        salesperson: 'मैं आपकी जरूरत समझकर सही समाधान बताऊंगा और अगला कदम पक्का करूंगा।'
       },
       quiz: [
         {
-          q: 'What is the best next step after understanding a customer need?',
-          options: ['Recommend a suitable solution and confirm the next action', 'End the call immediately', 'Give an unrelated discount', 'Avoid asking questions'],
+          q: 'ग्राहक की जरूरत समझने के बाद सबसे अच्छा अगला कदम क्या है?',
+          options: ['सही समाधान बताकर अगला कदम पक्का करना', 'कॉल तुरंत समाप्त करना', 'बिना वजह छूट देना', 'सवाल पूछने से बचना'],
           ans: 0,
-          exp: 'A clear recommendation followed by a confirmed next action moves the sale forward.'
+          exp: 'सही सुझाव और पक्का अगला कदम सेल्स को आगे बढ़ाता है।'
         }
       ],
-      summary: ['Listen carefully, recommend honestly and follow up on time.', 'Consistent practice builds sales confidence.'],
-      tomorrow: day === 28 ? 'Training complete! Review your notes and take the final assessment.' : 'Continue with the next day of practice.'
+      summary: ['ध्यान से सुनें, ईमानदारी से सुझाव दें और समय पर फॉलो-अप करें।', 'नियमित अभ्यास से सेल्स का आत्मविश्वास बढ़ता है।'],
+      tomorrow: day === 28 ? 'ट्रेनिंग पूरी! अपने नोट्स दोहराएं और फाइनल असेसमेंट दें।' : 'अगले दिन का अभ्यास जारी रखें।'
     };
   })
 ];
